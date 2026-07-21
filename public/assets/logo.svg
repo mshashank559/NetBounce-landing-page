@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120" width="240" height="45" fill="none">
+  <!-- Crisp Solid White 2nd Logo Reference Monogram -->
+  <g transform="translate(10, 8)">
+    <path d="M 12 10 L 12 94 L 54 94 C 74 94, 88 80, 88 64 C 88 52, 78 44, 66 42 C 76 39, 84 30, 84 18 C 84 6, 70 10, 52 10 Z" 
+          fill="none" 
+          stroke="#FFFFFF" 
+          stroke-width="12" 
+          stroke-linecap="round" 
+          stroke-linejoin="round" />
+          
+    <path d="M 12 10 L 64 68" 
+          fill="none" 
+          stroke="#FFFFFF" 
+          stroke-width="12" 
+          stroke-linecap="round" />
+
+    <path d="M 28 10 L 76 60" 
+          fill="none" 
+          stroke="#FFFFFF" 
+          stroke-width="10" 
+          stroke-linecap="round" />
+
+    <path d="M 44 42 L 12 94" 
+          fill="none" 
+          stroke="#FFFFFF" 
+          stroke-width="10" 
+          stroke-linecap="round" />
+  </g>
+
+  <!-- NETBOUNCE Text (Solid White matching 2nd image) -->
+  <text x="115" y="65" font-family="'Outfit', 'Inter', sans-serif" font-weight="900" font-size="52" fill="#FFFFFF" letter-spacing="1.5">NETBOUNCE</text>
+  
+  <!-- PLACEMENT LLC Subtitle (Matching 2nd logo wide tracking) -->
+  <text x="116" y="96" font-family="'Inter', sans-serif" font-weight="700" font-size="17" fill="rgba(255, 255, 255, 0.95)" letter-spacing="9">PLACEMENT LLC</text>
+</svg>

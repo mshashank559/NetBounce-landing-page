@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  body {
+    @apply bg-white text-slate-900 overflow-x-hidden antialiased;
+  }
+}
+
+@layer utilities {
+  .glass-capsule {
+    @apply bg-slate-900/80 backdrop-blur-xl border border-white/20 shadow-2xl;
+  }
+  
+  .glass-card-light {
+    @apply bg-white/80 backdrop-blur-md border border-white/60 shadow-xl;
+  }
+  
+  .glass-card-dark {
+    @apply bg-white/10 backdrop-blur-xl border border-white/25 shadow-2xl;
+  }
+  
+  .text-glow {
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  }
+}
+
+/* Custom Cloud Shape Gradients */
+.cloud-shape-1 {
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.6) 45%, transparent 75%);
+  filter: blur(32px);
+}
+
+.cloud-shape-2 {
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+  filter: blur(42px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #072B56;
+}
+::-webkit-scrollbar-thumb {
+  background: #2B7FFF;
+  border-radius: 4px;
+}
