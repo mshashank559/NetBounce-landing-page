@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, ArrowRight, ShieldCheck, Lock, AlertCircle, Award, Star, GraduationCap, Briefcase, CheckCircle2, UserCheck } from 'lucide-react';
+import { Sparkles, ArrowRight, ShieldCheck, Lock, AlertCircle, Award, Star, GraduationCap, Briefcase, CheckCircle2 } from 'lucide-react';
 import SkyBackground from './SkyBackground';
 import confetti from 'canvas-confetti';
 
@@ -184,13 +184,26 @@ export default function HeroSection({ onFormSubmit }) {
 
           </div>
 
-          {/* Right Column: Centerpiece Lead Generation Glass Card */}
+          {/* Right Column: Centerpiece Lead Generation Glass Card with Gentle Floating Motion */}
           <div className="lg:col-span-6 relative">
             
             <motion.div 
               initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+              animate={{ 
+                opacity: 1, 
+                scale: 1,
+                y: [0, -6, 0]
+              }}
+              transition={{
+                y: {
+                  duration: 6,
+                  repeat: Infinity,
+                  repeatType: "reverse",
+                  ease: "easeInOut"
+                },
+                opacity: { duration: 0.8, delay: 0.2 },
+                scale: { duration: 0.8, delay: 0.2 }
+              }}
               className="bg-white/95 backdrop-blur-2xl border border-white/80 rounded-3xl p-6 sm:p-8 shadow-2xl relative z-20 text-slate-900 hover:shadow-blue-900/30 transition-all duration-300"
             >
               

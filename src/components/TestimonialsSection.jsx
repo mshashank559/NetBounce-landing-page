@@ -1,107 +1,155 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Star, CheckCircle2, Quote } from 'lucide-react';
+import { Star, ArrowRight, Award, Sparkles, CheckCircle2 } from 'lucide-react';
 
 const testimonials = [
   {
-    quote: "Finding an OPT-friendly software engineering role felt overwhelming until NetBounce stepped in. My assigned recruiter landed me three direct interviews in 10 days!",
-    name: "Priya Sharma",
-    role: "Full Stack Software Engineer",
-    visa: "F1-OPT Candidate",
-    company: "Placed at Enterprise Tech Firm",
-    rating: 5,
-    avatarBg: "bg-brand-blue",
-    initial: "P",
-  },
-  {
-    quote: "The 1-on-1 dedicated recruiter guidance made all the difference. My resume was overhauled to match ATS standards, and I secured an H1B sponsored role.",
-    name: "Rajesh Kumar",
+    headline: "From F-1 OPT Visa Pressure to Top Tech Offer — Arita's Journey",
+    story: "Arita's journey proves that the right resume optimization and targeted 1-on-1 recruiter outreach completely changes the outcome. He secured a full-time Senior Data Engineer role in under 3 weeks.",
+    name: "Arita Shom",
     role: "Senior Data Engineer",
-    visa: "H1B Professional",
-    company: "Placed at Healthcare Corp",
+    company: "Enterprise Cloud Systems",
+    visa: "F1-OPT Candidate",
     rating: 5,
-    avatarBg: "bg-slate-900",
-    initial: "R",
+    photoUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+    bgGradient: "from-blue-600 to-indigo-700",
   },
   {
-    quote: "NetBounce Placement eliminated all the middleman noise. They scheduled direct hiring manager interviews and managed salary negotiations flawlessly.",
-    name: "Michael Vance",
-    role: "Cloud Systems Architect",
-    visa: "US Citizen",
-    company: "Placed at Global Financials",
+    headline: "Secured Full-Time Data Analyst Role in 18 Days — Mehraaz's Story",
+    story: "Mehraaz's story is a testament to finding direct hiring managers. NetBounce assigned a dedicated recruiter who scheduled 4 direct interview loops and handled salary negotiations.",
+    name: "Mehraaz Inu",
+    role: "Lead Data Analyst",
+    company: "Healthcare Analytics Corp",
+    visa: "H1B Sponsored",
     rating: 5,
-    avatarBg: "bg-amber-500 text-slate-950",
-    initial: "M",
+    photoUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+    bgGradient: "from-emerald-600 to-teal-700",
+  },
+  {
+    headline: "Landed Senior Project Engineer Position — Shiva's Career Breakthrough",
+    story: "Shiva's hard work paired with NetBounce's direct partner network resulted in a full-time Project Engineer role with complete visa sponsorship support.",
+    name: "Shiva Mandari",
+    role: "Senior Project Engineer",
+    company: "Global Infrastructure LLC",
+    visa: "Green Card Candidate",
+    rating: 5,
+    photoUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+    bgGradient: "from-amber-500 to-orange-600",
+  },
+  {
+    headline: "From OPT Extension to Full-Time Software Engineer — Priya's Story",
+    story: "Priya landed her dream software engineering role at a Fortune 500 financial firm within 14 days of connecting with her dedicated NetBounce recruiter.",
+    name: "Priya Sharma",
+    role: "Full Stack Developer",
+    company: "Financial Systems Inc",
+    visa: "F1-OPT Extension",
+    rating: 5,
+    photoUrl: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80",
+    bgGradient: "from-purple-600 to-indigo-800",
   },
 ];
 
-export default function TestimonialsSection() {
-  return (
-    <section className="py-24 bg-slate-50 relative overflow-hidden">
-      <div className="container mx-auto px-4 max-w-6xl">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-brand-blue/10 text-brand-blue font-extrabold text-xs uppercase tracking-widest mb-3">
-            Real Candidate Success
-          </span>
-          <h2 className="font-heading font-black text-3xl sm:text-4xl text-slate-900 leading-tight mb-4">
-            Trusted by Thousands of <span className="text-brand-blue">Placed Professionals</span>
-          </h2>
-          <p className="text-slate-600 text-lg">
-            See how NetBounce Placement connects candidates with top U.S. hiring managers.
-          </p>
-        </div>
+// Duplicate list for seamless infinite marquee loop
+const marqueeTestimonials = [...testimonials, ...testimonials];
 
-        {/* Testimonials Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {testimonials.map((item, idx) => (
-            <motion.div
+export default function TestimonialsSection() {
+  const [isPaused, setIsPaused] = useState(false);
+
+  return (
+    <section className="py-24 bg-slate-900 text-white relative overflow-hidden">
+      
+      {/* Background Glow Beams */}
+      <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-brand-blue/15 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[140px] pointer-events-none" />
+
+      <div className="container mx-auto px-4 max-w-6xl mb-12 text-center relative z-10">
+        <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 text-amber-300 font-extrabold text-xs uppercase tracking-widest mb-3 backdrop-blur-md border border-white/15">
+          <Sparkles className="w-3.5 h-3.5" /> Proven Placement Success Stories
+        </span>
+        <h2 className="font-heading font-black text-3xl sm:text-5xl text-white leading-tight mb-4">
+          Trusted By Thousands Of <span className="text-brand-blue underline decoration-amber-400 decoration-wavy">Placed Professionals</span>
+        </h2>
+        <p className="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
+          See how NetBounce Placement connects candidates with top U.S. employers through dedicated 1-on-1 recruiters.
+        </p>
+      </div>
+
+      {/* Infinite Horizontal Marquee Container */}
+      <div 
+        className="relative w-full overflow-hidden py-4"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
+        <motion.div 
+          className="flex gap-6 w-max"
+          animate={{ x: isPaused ? undefined : ['0%', '-50%'] }}
+          transition={{ 
+            ease: 'linear', 
+            duration: 35, 
+            repeat: Infinity 
+          }}
+          style={{ animationPlayState: isPaused ? 'paused' : 'running' }}
+        >
+          {marqueeTestimonials.map((item, idx) => (
+            <div 
               key={idx}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: idx * 0.15 }}
-              whileHover={{ y: -8 }}
-              className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-brand-blue transition-all duration-300 flex flex-col justify-between relative group"
+              className="w-[360px] sm:w-[420px] bg-white text-slate-900 rounded-3xl p-6 shadow-2xl border border-white/80 flex flex-col justify-between flex-shrink-0 group hover:shadow-brand-blue/30 transition-all duration-300 hover:-translate-y-2 cursor-pointer"
             >
               <div>
-                {/* Rating */}
-                <div className="flex gap-1 text-amber-400 mb-5">
-                  {[...Array(item.rating)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-amber-400" />
-                  ))}
+                {/* Top Image Container */}
+                <div className={`relative h-48 rounded-2xl bg-gradient-to-tr ${item.bgGradient} overflow-hidden mb-5 shadow-md`}>
+                  <img 
+                    src={item.photoUrl} 
+                    alt={item.name}
+                    className="w-full h-full object-cover object-top opacity-90 group-hover:scale-105 transition-transform duration-500"
+                  />
+                  {/* Overlapping Badge Pill */}
+                  <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-extrabold text-slate-900 shadow-md flex items-center gap-1">
+                    <Award className="w-3.5 h-3.5 text-brand-blue" /> Success Story
+                  </div>
                 </div>
 
-                <Quote className="w-8 h-8 text-brand-blue/20 mb-3" />
+                {/* Card Title Headline */}
+                <h3 className="font-heading font-black text-lg text-slate-900 leading-snug mb-3 group-hover:text-brand-blue transition-colors">
+                  {item.headline}
+                </h3>
 
-                <p className="text-slate-700 text-sm sm:text-base leading-relaxed italic mb-6">
-                  "{item.quote}"
+                {/* Short Narrative Copy */}
+                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6">
+                  {item.story}
                 </p>
               </div>
 
-              <div className="border-t border-slate-100 pt-5 flex items-center gap-3">
-                <div className={`w-11 h-11 rounded-full ${item.avatarBg} text-white font-extrabold text-base flex items-center justify-center shadow-md`}>
-                  {item.initial}
-                </div>
+              {/* Bottom Footer Info & CTA */}
+              <div className="border-t border-slate-100 pt-4 flex items-center justify-between">
                 <div>
-                  <h4 className="font-heading font-bold text-sm text-slate-900">
+                  <div className="font-heading font-extrabold text-sm text-slate-900">
                     {item.name}
-                  </h4>
-                  <div className="text-xs font-bold text-brand-blue flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                    <span>{item.role}</span>
                   </div>
-                  <div className="text-[11px] text-slate-400 font-medium">
-                    {item.visa} • {item.company}
+                  <div className="flex items-center gap-1 text-[11px] text-brand-blue font-bold">
+                    <CheckCircle2 className="w-3 h-3 text-emerald-500" /> {item.role}
+                  </div>
+                  
+                  {/* 5-Star Rating */}
+                  <div className="flex text-amber-400 gap-0.5 mt-1">
+                    {[...Array(item.rating)].map((_, i) => (
+                      <Star key={i} className="w-3 h-3 fill-amber-400" />
+                    ))}
                   </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
 
+                {/* Read Full Story Button */}
+                <button className="px-3 py-1.5 rounded-full bg-slate-100 group-hover:bg-brand-blue group-hover:text-white text-slate-700 font-bold text-xs transition-all flex items-center gap-1 shadow-sm">
+                  <span>Story</span>
+                  <ArrowRight className="w-3 h-3" />
+                </button>
+              </div>
+
+            </div>
+          ))}
+        </motion.div>
       </div>
+
     </section>
   );
 }
