@@ -11,7 +11,7 @@ const testimonials = [
     company: "Enterprise Cloud Systems",
     visa: "F1-OPT Candidate",
     rating: 5,
-    photoUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+    photoUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
     bgGradient: "from-blue-600 to-indigo-700",
   },
   {
@@ -22,7 +22,7 @@ const testimonials = [
     company: "Healthcare Analytics Corp",
     visa: "H1B Sponsored",
     rating: 5,
-    photoUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+    photoUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80",
     bgGradient: "from-emerald-600 to-teal-700",
   },
   {
@@ -33,7 +33,7 @@ const testimonials = [
     company: "Global Infrastructure LLC",
     visa: "Green Card Candidate",
     rating: 5,
-    photoUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+    photoUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
     bgGradient: "from-amber-500 to-orange-600",
   },
   {
@@ -44,7 +44,7 @@ const testimonials = [
     company: "Financial Systems Inc",
     visa: "F1-OPT Extension",
     rating: 5,
-    photoUrl: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80",
+    photoUrl: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80",
     bgGradient: "from-purple-600 to-indigo-800",
   },
 ];
@@ -96,15 +96,15 @@ export default function TestimonialsSection() {
               className="w-[360px] sm:w-[420px] bg-white text-slate-900 rounded-3xl p-6 shadow-2xl border border-white/80 flex flex-col justify-between flex-shrink-0 group hover:shadow-brand-blue/30 transition-all duration-300 hover:-translate-y-2 cursor-pointer"
             >
               <div>
-                {/* Top Image Container */}
-                <div className={`relative h-48 rounded-2xl bg-gradient-to-tr ${item.bgGradient} overflow-hidden mb-5 shadow-md`}>
+                {/* Taller Portrait Image Container (h-64 sm:h-72) with object-center framing */}
+                <div className={`relative h-64 sm:h-72 rounded-2xl bg-gradient-to-tr ${item.bgGradient} overflow-hidden mb-5 shadow-md`}>
                   <img 
                     src={item.photoUrl} 
                     alt={item.name}
-                    className="w-full h-full object-cover object-top opacity-90 group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   />
                   {/* Overlapping Badge Pill */}
-                  <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-extrabold text-slate-900 shadow-md flex items-center gap-1">
+                  <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full text-[11px] font-extrabold text-slate-900 shadow-md flex items-center gap-1.5">
                     <Award className="w-3.5 h-3.5 text-brand-blue" /> Success Story
                   </div>
                 </div>
@@ -139,8 +139,8 @@ export default function TestimonialsSection() {
                 </div>
 
                 {/* Read Full Story Button */}
-                <button className="px-3 py-1.5 rounded-full bg-slate-100 group-hover:bg-brand-blue group-hover:text-white text-slate-700 font-bold text-xs transition-all flex items-center gap-1 shadow-sm">
-                  <span>Story</span>
+                <button className="px-3.5 py-1.5 rounded-full bg-slate-100 group-hover:bg-brand-blue group-hover:text-white text-slate-700 font-bold text-xs transition-all flex items-center gap-1 shadow-sm">
+                  <span>Read Full Story</span>
                   <ArrowRight className="w-3 h-3" />
                 </button>
               </div>
