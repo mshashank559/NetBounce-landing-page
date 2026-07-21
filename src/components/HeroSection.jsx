@@ -213,7 +213,7 @@ export default function HeroSection({ onFormSubmit }) {
                   <ShieldCheck className="w-3.5 h-3.5 text-brand-blue" /> Direct Lead Application
                 </span>
                 <h3 className="font-heading font-black text-2xl text-slate-900">
-                  Connect With A Dedicated Recruiter
+                  Get Started
                 </h3>
               </div>
 
